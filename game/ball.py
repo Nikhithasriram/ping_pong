@@ -22,8 +22,14 @@ class Ball:
             self.velocity_y *= -1
 
     def check_collision(self, player, ai):
-        if self.rect().colliderect(player.rect()) or self.rect().colliderect(ai.rect()):
+        ball_rect = self.rect()
+        if ball_rect.colliderect(player.rect()):
+            self.x = player.x + player.width  # push it outside the player paddle
             self.velocity_x *= -1
+        elif ball_rect.colliderect(ai.rect()):
+            self.x = ai.x - self.width  # push it outside the AI paddle
+            self.velocity_x *= -1
+
 
     def reset(self):
         self.x = self.original_x
